@@ -10,12 +10,6 @@
     poster – a still image from the clip, shown while the video loads, in /media
 */
 
-window.SITE = {
-  // Contact email. Written in two parts so spam robots can't read it from the page.
-  emailUser: "",
-  emailDomain: ""
-};
-
 window.WORKS = [
   // Example:
   // {

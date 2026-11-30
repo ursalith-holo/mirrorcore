@@ -21,7 +21,7 @@
       navLinks.forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + e.target.id));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["work", "process", "about", "contact"].forEach((id) => sectionObs.observe(document.getElementById(id)));
+  ["work", "process", "about"].forEach((id) => sectionObs.observe(document.getElementById(id)));
 
   /* ---------------- reveal on scroll ---------------- */
   const revealObs = new IntersectionObserver((entries) => {
@@ -278,15 +278,4 @@
   });
   dlg.addEventListener("click", (e) => { if (e.target === vMedia) dlg.close(); });
 
-  /* ---------------- contact ---------------- */
-  const S = window.SITE || {};
-  const mail = $("#mail");
-  if (S.emailUser && S.emailDomain) {
-    const a = document.createElement("a");
-    const addr = S.emailUser + "@" + S.emailDomain;
-    a.href = "mailto:" + addr; a.textContent = addr;
-    mail.append(a);
-  } else {
-    mail.textContent = "Email address coming soon.";
-  }
 })();
