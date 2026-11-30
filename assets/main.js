@@ -1,12 +1,43 @@
-(() => {
+(async () => {
   "use strict";
+
+  /* ---------------- content: everything editable lives in content/site.json ---------------- */
+  let C = {};
+  try { C = await (await fetch("content/site.json", { cache: "no-cache" })).json(); } catch (e) { C = {}; }
+  const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), C);
+  document.querySelectorAll("[data-c]").forEach((el) => { const v = get(el.dataset.c); el.textContent = v == null ? "" : v; });
+  if (C.windowTitle) document.title = C.windowTitle;
+  if (C.description) document.querySelector('meta[name="description"]').setAttribute("content", C.description);
+  const P = C.process || {};
+  const specs = document.getElementById("specs");
+  (P.specs || []).forEach((sp) => {
+    const d = document.createElement("div");
+    d.innerHTML = "<dt></dt><dd></dd>";
+    d.children[0].textContent = sp.label || ""; d.children[1].textContent = sp.value || "";
+    specs.append(d);
+  });
+  const steps = document.getElementById("steps");
+  (P.steps || []).forEach((st, i) => {
+    const li = document.createElement("li");
+    li.className = "reveal";
+    li.innerHTML = '<span class="steps__n"></span><h3></h3><p></p>';
+    li.children[0].textContent = String(i + 1).padStart(2, "0");
+    li.children[1].textContent = st.title || ""; li.children[2].textContent = st.text || "";
+    steps.append(li);
+  });
+  const clip = document.getElementById("clip");
+  if (P.clipVideo) {
+    const cv = clip.querySelector("video");
+    cv.src = P.clipVideo; if (P.clipImage) cv.poster = P.clipImage;
+    cv.setAttribute("aria-label", P.clipCaption || "Video");
+  } else clip.remove();
+  window.WORKS = (C.plates || []).map((w) => ({ title: w.title || "Untitled", year: w.year, size: w.size, text: w.text, video: w.video, poster: w.image }));
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, el = document) => el.querySelector(s);
-  const TYPE = "Denisyuk reflection hologram · silver halide on glass";
+  const TYPE = "";
 
   document.documentElement.classList.remove("no-js");
-  $("#year").textContent = new Date().getFullYear();
 
   /* ---------------- nav: solid background after the hero, active section ---------------- */
   const nav = $(".nav");
@@ -234,7 +265,6 @@
     btn.setAttribute("aria-label", `Open ${w.title}`);
     const m = mediaFor(w, false);
     btn.append(m);
-    btn.insertAdjacentHTML("beforeend", '<span class="plate__tilt" aria-hidden="true"><i></i></span>');
     btn.addEventListener("click", () => openViewer(i));
     li.append(btn);
     li.insertAdjacentHTML("beforeend",

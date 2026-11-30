@@ -1,0 +1,54 @@
+{
+  "windowTitle": "Analog holography",
+  "description": "Analog holograms recorded by hand in red laser light on small glass plates, in the Black Forest.",
+  "hero": {
+    "label": "Analog holography",
+    "headline": "Holograms recorded by hand, in red laser light, on small plates of glass."
+  },
+  "intro": {
+    "big": "A hologram is not a picture of an object. It is the object's own light, frozen in a layer of silver thinner than a hair.",
+    "small": "We make them at home in the Black Forest, with one red laser, a box of sand and twelve seconds of holding our breath. Every plate is unique, and none of them can be printed or copied. When you move, the image moves with you."
+  },
+  "work": {
+    "heading": "Plates"
+  },
+  "process": {
+    "heading": "How a plate is made",
+    "specs": [
+      { "label": "Type", "value": "Denisyuk reflection hologram" },
+      { "label": "Light", "value": "Red diode laser, 650 nm, 5 mW" },
+      { "label": "Plate", "value": "Silver-halide emulsion on glass, about 4 × 5 cm" },
+      { "label": "Exposure", "value": "12 seconds" }
+    ],
+    "diagramCaption": "The beam passes through the plate, lights the object and bounces back. Where the two meet inside the emulsion, they leave a pattern of fringes finer than light itself can show. That pattern is the hologram.",
+    "steps": [
+      { "title": "The object", "text": "We design and 3D-print most of our subjects ourselves, then paint them in thin washes of grey. Only what sits within a centimetre or two of the glass will record, so every object is shallow, almost a relief. Light greys record best. Black swallows the red light and disappears." },
+      { "title": "Stillness", "text": "Laser, plate and object rest in a box of sand. While the plate is exposed, any movement bigger than a fraction of a wavelength wipes the image out. A door closing in the house can be enough. The laser warms up for most of an hour before it is steady." },
+      { "title": "Twelve seconds", "text": "In the dark, a black card is lifted away from the beam. The light passes through the plate, reflects off the object and meets itself inside the emulsion. Twelve seconds later, the card comes back down." },
+      { "title": "The darkroom", "text": "Under a dim green safelight the plate is developed, bleached, rinsed and left to dry, standing on its edge. Only then do we find out whether it worked." },
+      { "title": "The image", "text": "Lit by one small lamp, the object comes back behind the glass, in depth, glowing in warm light. Tilt the plate, and you look around it." }
+    ],
+    "clipVideo": "media/object-to-hologram.mp4",
+    "clipImage": "media/object-to-hologram.jpg",
+    "clipCaption": "First the real object, then the plate alone. The object is gone; its light stays.",
+    "toolsHeading": "Home-made tools",
+    "toolsText": "Most of our equipment we design and build ourselves: 3D-printed plate stands set at 30°, holders made to be found by touch in the dark, and a hand-built shutter that lifts a black card off the beam. A large part of the work happens before the laser is even switched on."
+  },
+  "about": {
+    "heading": "About",
+    "lead": "We live and work in the Black Forest, Germany.",
+    "text": "Holography started as a hobby and quickly became a passion. We started from scratch and do almost everything ourselves: we design and print the objects, build the tools, and develop every plate by hand."
+  },
+  "footer": {
+    "left": "© 2026 Orsola B. & Laura S.",
+    "middle": "All holograms are original analog recordings."
+  },
+  "plates": [
+    { "title": "Mechanical heart", "year": "2026", "size": "4 × 5 cm", "text": "A heart of small machine parts resting in its charging dock. Tilt the plate and the colour runs from red to green.", "video": "media/mechanical-heart.mp4", "image": "media/mechanical-heart.jpg" },
+    { "title": "Coral skeleton", "year": "2026", "size": "4 × 5 cm", "text": "", "video": "media/lattice-sphere.mp4", "image": "media/lattice-sphere.jpg" },
+    { "title": "Apple with skulls", "year": "2026", "size": "4 × 5 cm", "text": "", "video": "media/apple-skulls.mp4", "image": "media/apple-skulls.jpg" },
+    { "title": "Mask", "year": "2026", "size": "4 × 5 cm", "text": "", "video": "media/creature.mp4", "image": "media/creature.jpg" },
+    { "title": "Watch", "year": "2026", "size": "4 × 5 cm", "text": "", "video": "media/striped-heart.mp4", "image": "media/striped-heart.jpg" },
+    { "title": "Insect", "year": "2026", "size": "4 × 5 cm", "text": "", "video": "media/insect.mp4", "image": "media/insect.jpg" }
+  ]
+}

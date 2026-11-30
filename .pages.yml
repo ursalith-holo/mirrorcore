@@ -1,0 +1,90 @@
+# Editor settings for Pages CMS (app.pagescms.org).
+media:
+  input: media
+  output: media
+
+content:
+  - name: site
+    label: Website
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: windowTitle
+        label: Title in the browser tab
+        type: string
+      - name: description
+        label: Short description (for Google)
+        type: text
+      - name: hero
+        label: Top of the page
+        type: object
+        fields:
+          - { name: label, label: Small line above, type: string }
+          - { name: headline, label: Big sentence, type: text }
+      - name: intro
+        label: Intro
+        type: object
+        fields:
+          - { name: big, label: Big text, type: text }
+          - { name: small, label: Small text, type: text }
+      - name: work
+        label: Plates section
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+      - name: plates
+        label: Plates (holograms)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Name, type: string }
+          - { name: year, label: Year, type: string }
+          - { name: size, label: Size, type: string }
+          - { name: text, label: A few words (optional), type: text }
+          - name: video
+            label: Video (short mp4)
+            type: file
+            options: { extensions: [mp4, webm] }
+          - { name: image, label: Still picture, type: image }
+      - name: process
+        label: Process section
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - name: specs
+            label: Facts row
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: value, label: Value, type: string }
+          - { name: diagramCaption, label: Text under the drawing, type: text }
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+          - name: clipVideo
+            label: Process video (mp4)
+            type: file
+            options: { extensions: [mp4, webm] }
+          - { name: clipImage, label: Process video still picture, type: image }
+          - { name: clipCaption, label: Text under the video, type: text }
+          - { name: toolsHeading, label: Tools heading, type: string }
+          - { name: toolsText, label: Tools text, type: text }
+      - name: about
+        label: About section
+        type: object
+        fields:
+          - { name: heading, label: Heading, type: string }
+          - { name: lead, label: Big line, type: text }
+          - { name: text, label: Text, type: text }
+      - name: footer
+        label: Bottom line
+        type: object
+        fields:
+          - { name: left, label: Left, type: string }
+          - { name: middle, label: Middle, type: string }
