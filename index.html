@@ -60,7 +60,7 @@
     <dl class="specs reveal" id="specs"></dl>
 
     <figure class="diagram reveal" aria-labelledby="diagram-cap">
-      <div class="diagram__scroll"><svg viewBox="0 0 900 340" role="img" aria-label="Diagram: the laser beam spreads out, passes through the glass plate and lights the object just behind it. The light reflected back from the object meets the incoming beam inside the emulsion.">
+      <div class="diagram__scroll"><svg viewBox="0 0 900 340" role="img" aria-label="Diagram: the laser beam spreads out, passes through the glass plate, which leans back 30 degrees, and lights the object right behind it, leaning the same way. The light reflected back from the object meets the incoming beam inside the emulsion.">
         <defs>
           <linearGradient id="beam" x1="0" x2="1">
             <stop offset="0" stop-color="#ff4a2b" stop-opacity=".9"/>
@@ -78,36 +78,39 @@
         <circle cx="162" cy="166" r="3" fill="#ff4a2b"/>
         <line x1="116" y1="186" x2="116" y2="262" class="d-line"/>
         <!-- diverging beam, stopped by the plate -->
-        <path d="M162 166 L 577 105 L 647 227 Z" fill="url(#beam)" opacity=".42" class="d-beam"/>
+        <path d="M162 166 L 647 105 L 577 227 Z" fill="url(#beam)" opacity=".42" class="d-beam"/>
         <!-- light that passes through the plate to the object -->
-        <path d="M577 105 L 647 227 L 676 233 L 666 98 Z" fill="#ff4a2b" opacity=".07"/>
-        <!-- printed stand: plate and object -->
-        <rect x="596" y="232" width="150" height="30" class="d-box"/>
-        <line x1="647" y1="227" x2="647" y2="232" class="d-line"/>
-        <!-- plate (tilted 30 degrees) -->
-        <g transform="rotate(-30 612 166)">
+        <path d="M647 105 L 577 227 L 604 236 L 676 104 Z" fill="#ff4a2b" opacity=".07"/>
+        <!-- printed stand -->
+        <rect x="540" y="227" width="190" height="35" class="d-box"/>
+        <!-- plate, leaning back 30 degrees, emulsion facing the object -->
+        <g transform="rotate(30 612 166)">
           <rect x="607.5" y="96" width="9" height="140" class="d-plate"/>
           <rect x="616.5" y="96" width="2.5" height="140" fill="#c9a35a" opacity=".9"/>
         </g>
-        <!-- object, as close to the plate as possible -->
-        <path d="M640 200 q 14 -44 50 -38 q 28 6 24 42 q -4 26 -36 28 q -32 0 -38 -32 z" class="d-object"/>
+        <!-- object: shallow, also leaning back 30 degrees, right behind the plate -->
+        <g transform="rotate(30 632 176)">
+          <rect x="624" y="122" width="16" height="104" rx="6" class="d-object"/>
+          <line x1="640" y1="200" x2="664" y2="236" class="d-line"/>
+        </g>
         <!-- light reflected back from the object -->
-        <path d="M648 186 C 638 182, 630 176, 622 170" class="d-return"/>
-        <path d="M652 214 C 646 210, 640 204, 636 196" class="d-return"/>
+        <path d="M640 150 L 624 144" class="d-return"/>
+        <path d="M624 182 L 608 176" class="d-return"/>
+        <path d="M608 210 L 592 204" class="d-return"/>
         <!-- labels -->
         <g class="d-label">
           <text x="70" y="128">laser · 650 nm</text>
           <text x="250" y="88">beam spreads out, no lenses</text>
-          <text x="560" y="300">printed stand, in a box of sand</text>
-          <text x="520" y="40">glass plate, 30°</text>
-          <text x="520" y="56" class="d-label--dim">emulsion faces the object</text>
-          <text x="738" y="150">object</text>
+          <text x="540" y="300">printed stand, in a box of sand</text>
+          <text x="600" y="40">glass plate, leaning back 30°</text>
+          <text x="600" y="56" class="d-label--dim">emulsion faces the object</text>
+          <text x="738" y="150">object, same tilt</text>
           <text x="738" y="166" class="d-label--dim">1 to 2 cm deep at most</text>
         </g>
-        <line x1="572" y1="64" x2="576" y2="98" class="d-tick"/>
-        <line x1="734" y1="156" x2="714" y2="170" class="d-tick"/>
+        <line x1="640" y1="64" x2="648" y2="100" class="d-tick"/>
+        <line x1="734" y1="152" x2="668" y2="140" class="d-tick"/>
       </svg></div>
-      <ul class="diagram__legend" aria-hidden="true"><li>Laser 650 nm</li><li>Glass plate at 30°</li><li>Object, 1 to 2 cm deep</li><li>All in a box of sand</li></ul>
+      <ul class="diagram__legend" aria-hidden="true"><li>Laser 650 nm</li><li>Glass plate leaning back 30°</li><li>Object, 1 to 2 cm deep</li><li>All in a box of sand</li></ul>
       <figcaption id="diagram-cap" data-c="process.diagramCaption"></figcaption>
     </figure>
 
