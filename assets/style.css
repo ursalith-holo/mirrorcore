@@ -189,6 +189,9 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   .steps li { grid-template-columns: 52px 1fr; }
   .steps p { grid-column: 2; margin-top: 10px; }
 }
+.clip { max-width: var(--max); margin: 70px auto 0; padding: 0 var(--pad); }
+.clip video { width: 100%; max-width: 860px; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border-radius: 2px; }
+.clip figcaption { color: var(--muted); font-size: 15px; margin-top: 14px; max-width: 56ch; }
 .tools { max-width: var(--max); margin: 70px auto 0; padding: 0 var(--pad); }
 .tools h3 { font: 400 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 .tools p { font: 400 clamp(22px, 2.4vw, 30px)/1.35 var(--serif); max-width: 40ch; margin: 0; }

@@ -246,6 +246,11 @@
     if (m.tagName === "VIDEO") { attachTilt(btn, m, li); playObs.observe(li); }
   });
 
+  /* process clip: play only while visible */
+  document.querySelectorAll(".clip video").forEach((v) => {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !reduceMotion) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.3 }).observe(v);
+  });
+
   /* ---------------- viewer ---------------- */
   const dlg = $("#viewer"), vMedia = $("#viewer-media");
   let current = 0;

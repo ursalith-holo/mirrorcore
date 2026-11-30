@@ -11,13 +11,10 @@
 */
 
 window.WORKS = [
-  // Example:
-  // {
-  //   title: "Veiled object",
-  //   year: 2026,
-  //   size: "4 × 5 cm",
-  //   text: "A small printed shape under a draped cloth.",
-  //   video: "media/veiled.mp4",
-  //   poster: "media/veiled.jpg"
-  // },
+  { title: "Mechanical heart", year: 2026, size: "4 × 5 cm", text: "A heart of small machine parts resting in its charging dock. Tilt the plate and the colour runs from red to green.", video: "media/mechanical-heart.mp4", poster: "media/mechanical-heart.jpg" },
+  { title: "Lattice sphere", year: 2026, size: "4 × 5 cm", text: "", video: "media/lattice-sphere.mp4", poster: "media/lattice-sphere.jpg" },
+  { title: "Apple with skulls", year: 2026, size: "4 × 5 cm", text: "", video: "media/apple-skulls.mp4", poster: "media/apple-skulls.jpg" },
+  { title: "Creature", year: 2026, size: "4 × 5 cm", text: "", video: "media/creature.mp4", poster: "media/creature.jpg" },
+  { title: "Striped heart", year: 2026, size: "4 × 5 cm", text: "", video: "media/striped-heart.mp4", poster: "media/striped-heart.jpg" },
+  { title: "Insect", year: 2026, size: "4 × 5 cm", text: "", video: "media/insect.mp4", poster: "media/insect.jpg" }
 ];
