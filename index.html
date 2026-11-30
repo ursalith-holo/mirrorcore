@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orsola B. &amp; Laura S. — Analog holography</title>
+<meta name="description" content="Analog holograms recorded by hand in red laser light on small glass plates. Work and process of Orsola B. and Laura S., Black Forest.">
+<meta name="theme-color" content="#09090a">
+<meta property="og:title" content="Orsola B. &amp; Laura S. — Analog holography">
+<meta property="og:description" content="Holograms recorded by hand, in red laser light, on small plates of glass.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/crimson-italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to the holograms</a>
+
+<header class="nav" id="top">
+  <a class="nav__mark" href="#top" aria-label="Back to top">Orsola B. <span>&amp;</span> Laura S.</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO: a live interference pattern, the same kind of light structure a hologram stores -->
+  <section class="hero" aria-label="Introduction">
+    <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__text">
+      <p class="eyebrow">Analog holography</p>
+      <h1>Holograms recorded by hand, in&nbsp;red laser light, on&nbsp;small plates of&nbsp;glass.</h1>
+    </div>
+    <p class="hero__hint" aria-hidden="true"><span class="hint-touch">Drag</span><span class="hint-mouse">Move</span> to shift the light</p>
+    <a class="hero__down" href="#statement" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <section class="statement" id="statement">
+    <p class="statement__big reveal">A hologram is not a picture of an object. It is the object&rsquo;s own light, frozen in a layer of silver thinner than a&nbsp;hair.</p>
+    <p class="statement__small reveal">We make them at home in the Black Forest, with one red laser, a box of sand and twelve seconds of holding our breath. Every plate is unique, and none of them can be printed or copied. When you move, the image moves with you.</p>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <p class="eyebrow">01 — Work</p>
+      <h2 id="work-title">Plates</h2>
+      <p class="section-head__note"><span class="hint-touch">Drag across a plate to tilt it.</span><span class="hint-mouse">Move across a plate to tilt it.</span> Open it to see it larger.</p>
+    </div>
+    <ul class="plates" id="plates"></ul>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="section-head">
+      <p class="eyebrow">02 — Process</p>
+      <h2 id="process-title">How a plate is made</h2>
+    </div>
+
+    <dl class="specs reveal">
+      <div><dt>Type</dt><dd>Denisyuk reflection hologram</dd></div>
+      <div><dt>Light</dt><dd>Red diode laser, 650&nbsp;nm, 5&nbsp;mW</dd></div>
+      <div><dt>Plate</dt><dd>Silver-halide emulsion on glass, about 4&nbsp;&times;&nbsp;5&nbsp;cm</dd></div>
+      <div><dt>Exposure</dt><dd>12 seconds</dd></div>
+    </dl>
+
+    <figure class="diagram reveal" aria-labelledby="diagram-cap">
+      <div class="diagram__scroll"><svg viewBox="0 0 900 340" role="img" aria-label="Diagram: the laser beam spreads out, passes through the glass plate and lights the object just behind it. The light reflected back from the object meets the incoming beam inside the emulsion.">
+        <defs>
+          <linearGradient id="beam" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff4a2b" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ff4a2b" stop-opacity=".18"/>
+          </linearGradient>
+          <pattern id="sand" width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="1.5" cy="1.5" r=".8" fill="#6d665c"/><circle cx="5" cy="4.6" r=".6" fill="#4d4842"/>
+          </pattern>
+        </defs>
+        <!-- sand bed -->
+        <rect x="40" y="262" width="820" height="46" fill="url(#sand)" opacity=".55"/>
+        <line x1="40" y1="262" x2="860" y2="262" class="d-line"/>
+        <!-- laser -->
+        <rect x="70" y="146" width="92" height="40" rx="3" class="d-box"/>
+        <circle cx="162" cy="166" r="3" fill="#ff4a2b"/>
+        <line x1="116" y1="186" x2="116" y2="262" class="d-line"/>
+        <!-- diverging beam, stopped by the plate -->
+        <path d="M162 166 L 577 105 L 647 227 Z" fill="url(#beam)" opacity=".42" class="d-beam"/>
+        <!-- light that passes through the plate to the object -->
+        <path d="M577 105 L 647 227 L 676 233 L 666 98 Z" fill="#ff4a2b" opacity=".07"/>
+        <!-- printed stand: plate and object -->
+        <rect x="596" y="232" width="150" height="30" class="d-box"/>
+        <line x1="647" y1="227" x2="647" y2="232" class="d-line"/>
+        <!-- plate (tilted 30 degrees) -->
+        <g transform="rotate(-30 612 166)">
+          <rect x="607.5" y="96" width="9" height="140" class="d-plate"/>
+          <rect x="616.5" y="96" width="2.5" height="140" fill="#c9a35a" opacity=".9"/>
+        </g>
+        <!-- object, as close to the plate as possible -->
+        <path d="M640 200 q 14 -44 50 -38 q 28 6 24 42 q -4 26 -36 28 q -32 0 -38 -32 z" class="d-object"/>
+        <!-- light reflected back from the object -->
+        <path d="M648 186 C 638 182, 630 176, 622 170" class="d-return"/>
+        <path d="M652 214 C 646 210, 640 204, 636 196" class="d-return"/>
+        <!-- labels -->
+        <g class="d-label">
+          <text x="70" y="128">laser · 650 nm</text>
+          <text x="250" y="88">beam spreads out, no lenses</text>
+          <text x="560" y="300">printed stand, in a box of sand</text>
+          <text x="520" y="40">glass plate, 30°</text>
+          <text x="520" y="56" class="d-label--dim">emulsion faces the object</text>
+          <text x="738" y="150">object</text>
+          <text x="738" y="166" class="d-label--dim">1–2 cm deep at most</text>
+        </g>
+        <line x1="572" y1="64" x2="576" y2="98" class="d-tick"/>
+        <line x1="734" y1="156" x2="714" y2="170" class="d-tick"/>
+      </svg></div>
+      <ul class="diagram__legend" aria-hidden="true"><li>Laser 650 nm</li><li>Glass plate at 30°</li><li>Object, 1–2 cm deep</li><li>All in a box of sand</li></ul>
+      <figcaption id="diagram-cap">The beam passes through the plate, lights the object and bounces back. Where the two meet inside the emulsion, they leave a pattern of fringes finer than light itself can show. That pattern is the hologram.</figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li class="reveal">
+        <span class="steps__n">01</span>
+        <h3>The object</h3>
+        <p>We design and 3D-print most of our subjects ourselves, then paint them in thin washes of grey. Only what sits within a centimetre or two of the glass will record, so every object is shallow, almost a relief. Light greys record best. Black swallows the red light and disappears.</p>
+      </li>
+      <li class="reveal">
+        <span class="steps__n">02</span>
+        <h3>Stillness</h3>
+        <p>Laser, plate and object rest in a box of sand. While the plate is exposed, any movement bigger than a fraction of a wavelength wipes the image out. A door closing in the house can be enough. The laser warms up for most of an hour before it is steady.</p>
+      </li>
+      <li class="reveal">
+        <span class="steps__n">03</span>
+        <h3>Twelve seconds</h3>
+        <p>In the dark, a black card is lifted away from the beam. The light passes through the plate, reflects off the object and meets itself inside the emulsion. Twelve seconds later, the card comes back down.</p>
+      </li>
+      <li class="reveal">
+        <span class="steps__n">04</span>
+        <h3>The darkroom</h3>
+        <p>Under a dim green safelight the plate is developed, bleached, rinsed and left to dry, standing on its edge. Only then do we find out whether it worked.</p>
+      </li>
+      <li class="reveal">
+        <span class="steps__n">05</span>
+        <h3>The image</h3>
+        <p>Lit by one small lamp, the object comes back behind the glass, in depth, glowing in warm light. Tilt the plate, and you look around it.</p>
+      </li>
+    </ol>
+
+    <div class="tools reveal">
+      <h3>Home-made tools</h3>
+      <p>Most of our equipment we design and build ourselves: 3D-printed plate stands set at 30&deg;, holders made to be found by touch in the dark, and a hand-built shutter that lifts a black card off the beam. A large part of the work happens before the laser is even switched on.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="section-head">
+      <p class="eyebrow">03 — About</p>
+      <h2 id="about-title">Orsola B. &amp; Laura S.</h2>
+    </div>
+    <div class="about__body">
+      <p class="about__lead reveal">We are two artists from Italy and Spain, living and working together in the Black Forest, Germany.</p>
+      <p class="reveal">We came to holography the long way round, through linocut, needle felting, painting, electronics and 3D printing. Holography brought all of it together: making a small object by hand, building the tools to record it, and then waiting in the dark to see what the light kept.</p>
+      <p class="reveal">We are open to exhibitions, collaborations and work in holography, optical security features and design.</p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <p class="eyebrow">04 — Contact</p>
+    <h2 id="contact-title">Write to us</h2>
+    <p class="contact__mail" id="mail"></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>&copy; <span id="year">2026</span> Orsola B. &amp; Laura S.</span>
+  <span>All holograms are original analog recordings.</span>
+  <a href="#top">Back to top &uarr;</a>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer__inner">
+    <div class="viewer__media" id="viewer-media"></div>
+    <div class="viewer__info">
+      <p class="eyebrow" id="viewer-n"></p>
+      <h3 id="viewer-title"></h3>
+      <p class="viewer__meta" id="viewer-meta"></p>
+      <p class="viewer__text" id="viewer-text"></p>
+      <div class="viewer__nav">
+        <button type="button" id="viewer-prev" aria-label="Previous plate">&larr;</button>
+        <button type="button" id="viewer-next" aria-label="Next plate">&rarr;</button>
+      </div>
+    </div>
+    <button type="button" class="viewer__close" id="viewer-close" aria-label="Close">&times;</button>
+  </div>
+</dialog>
+
+<script src="assets/works.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
