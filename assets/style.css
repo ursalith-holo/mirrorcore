@@ -144,16 +144,40 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .diagram svg { width: 100%; height: auto; overflow: visible; }
 .diagram figcaption { max-width: 56ch; color: var(--muted); font-size: 15px; margin-top: 18px; }
 .d-line { stroke: #5c564e; stroke-width: 1; }
-.d-box { fill: #151416; stroke: #8f887e; stroke-width: 1; }
-.d-plate { fill: rgba(200, 220, 230, .12); stroke: #b9c4c8; stroke-width: .8; }
-.d-object { fill: #2a2826; stroke: #a9a196; stroke-width: 1; }
-.d-return { fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-dasharray: 3 4; animation: flow 1.6s linear infinite; }
+.d-tray { fill: none; stroke: #5c564e; stroke-width: 1; }
+.d-part { fill: #1b1a1c; stroke: #6f685f; stroke-width: .8; }
+.d-part-line { stroke: #6f685f; stroke-width: 1.4; stroke-linecap: round; }
+.d-edge { stroke: #8f887e; stroke-width: .8; }
+.d-fins line { stroke: #6f685f; stroke-width: 1.6; }
+.d-glass { stroke: #b9c4c8; stroke-width: .7; }
+.d-glint { stroke: #ffffff; stroke-opacity: .35; stroke-width: .8; }
+.d-emulsion { fill: #c9a35a; opacity: .55; }
+.d-emulsion--glow { fill: #ff8a4a; opacity: 0; }
+.d-object { fill: #2c2a28; stroke: #a9a196; stroke-width: 1; stroke-linejoin: round; }
+.d-card { fill: #050505; stroke: #4a4540; stroke-width: .8; }
+.d-thread { stroke: #6f685f; stroke-width: .7; stroke-dasharray: 2 2; }
+.d-photons circle { fill: #ffd9c4; }
+.d-return path { fill: none; stroke: var(--gold); stroke-width: 1.2; stroke-dasharray: 3 4; animation: flow 1.4s linear infinite; }
+.d-aperture { opacity: .25; }
+.d-beam { opacity: 1; }
 @keyframes flow { to { stroke-dashoffset: -14; } }
-.d-beam { animation: breathe 5s ease-in-out infinite; }
-@keyframes breathe { 50% { opacity: .5; } }
 .d-label text { font: 400 12.5px var(--mono); fill: #cfc8bd; letter-spacing: .04em; }
 .d-label .d-label--dim { fill: #7b756c; }
-.d-tick { stroke: #7b756c; stroke-width: 1; }
+.d-tick { stroke: #5f5951; stroke-width: 1; }
+
+/* one exposure, over and over: card lifts, the light flows, the emulsion records, card drops */
+.d-shutter, .d-light, .d-return, .d-emulsion--glow, .d-aperture { animation: 9s cubic-bezier(.4,0,.2,1) infinite paused; }
+.d-shutter { animation-name: card; }
+.d-light { animation-name: light; opacity: 0; }
+.d-return { animation-name: back; opacity: 0; }
+.d-emulsion--glow { animation-name: record; }
+.d-aperture { animation-name: aperture; }
+.diagram.is-in .d-shutter, .diagram.is-in .d-light, .diagram.is-in .d-return, .diagram.is-in .d-emulsion--glow, .diagram.is-in .d-aperture { animation-play-state: running; }
+@keyframes card { 0%, 4% { transform: translateY(0); } 11%, 74% { transform: translateY(-104px); } 81%, 100% { transform: translateY(0); } }
+@keyframes light { 0%, 8% { opacity: 0; } 13% { opacity: 1; } 16% { opacity: .82; } 20%, 74% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes back { 0%, 16% { opacity: 0; } 24%, 72% { opacity: .9; } 77%, 100% { opacity: 0; } }
+@keyframes record { 0%, 12% { opacity: 0; } 72% { opacity: .95; } 82%, 100% { opacity: 0; } }
+@keyframes aperture { 0%, 8% { opacity: .25; } 13%, 74% { opacity: 1; } 78%, 100% { opacity: .25; } }
 .diagram__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .diagram__scroll::-webkit-scrollbar { display: none; }
 .diagram__legend { display: none; }
@@ -236,3 +260,42 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 /* fallback when WebGL is unavailable */
 .hero--static { background: radial-gradient(60% 55% at 68% 42%, rgba(255,74,43,.28), transparent 70%), var(--bg); }
+
+/* ---------- laser hairlines between sections ---------- */
+.beamline { position: relative; height: 1px; margin: 0 0 44px; background: var(--line); }
+.beamline::before {
+  content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(255,74,43,.95), rgba(255,74,43,.45) 45%, rgba(255,74,43,.08));
+  box-shadow: 0 0 10px rgba(255,74,43,.45);
+}
+.beamline::after { /* faint speckle drifting along the line */
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; opacity: 0;
+  background: repeating-linear-gradient(90deg, rgba(255,190,160,.0) 0 7px, rgba(255,190,160,.55) 7px 8px, rgba(255,190,160,0) 8px 19px);
+  -webkit-mask: linear-gradient(90deg, #000, transparent 60%); mask: linear-gradient(90deg, #000, transparent 60%);
+}
+.beamline i {
+  position: absolute; top: -2px; left: 0; width: 5px; height: 5px; border-radius: 50%;
+  background: #ffe1cf; box-shadow: 0 0 6px 2px rgba(255,74,43,.9), 0 0 18px 6px rgba(255,74,43,.35); opacity: 0;
+}
+.beamline.is-in { opacity: 1; transform: none; }
+.beamline.is-in::before { animation: beam-draw 1.6s cubic-bezier(.6,0,.2,1) .15s forwards; }
+.beamline.is-in i { animation: beam-head 1.6s cubic-bezier(.6,0,.2,1) .15s forwards; }
+.beamline.is-in::after { animation: speckle 6s linear 1.8s infinite; }
+@keyframes beam-draw { to { transform: scaleX(1); } }
+@keyframes beam-head { 0% { left: 0; opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+@keyframes speckle { 0% { opacity: .5; background-position: 0 0; } 50% { opacity: .25; } 100% { opacity: .5; background-position: 190px 0; } }
+.beamline--foot { margin: 0; }
+.section-head .beamline { margin-bottom: 40px; }
+.about .beamline, .process .beamline, .work .beamline { }
+
+/* active section in the menu: a tiny laser dot */
+.nav nav a { position: relative; }
+.nav nav a.is-on::before {
+  content: ""; position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+  background: var(--laser); box-shadow: 0 0 8px 2px rgba(255,74,43,.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beamline::before { transform: scaleX(1); animation: none !important; }
+  .beamline i, .beamline::after { display: none; }
+}
